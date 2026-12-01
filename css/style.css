@@ -301,20 +301,23 @@ button:active {
 
 .who-list {
   position: absolute;
-  left: 107px;
-  top: 230px;
+  left: 53px;
+  top: 176px;
+  width: 1088px;
   display: flex;
-  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 22px;
 }
 
 .who-card {
-  width: 300px;
-  height: 380px;
+  width: 200px;
+  height: 236px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 8px;
   background: var(--white);
   border: 5px solid var(--ink);
   border-radius: 32px;
@@ -327,8 +330,8 @@ button:active {
 }
 
 .who-face {
-  width: 168px;
-  height: 168px;
+  width: 112px;
+  height: 112px;
   border-radius: 999px;
   border: 5px solid var(--ink);
   display: flex;
@@ -344,13 +347,13 @@ button:active {
 }
 
 .who-name {
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .who-stars {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
 }
 
@@ -359,20 +362,20 @@ button:active {
 }
 
 .who-new-plus {
-  width: 120px;
-  height: 120px;
+  width: 90px;
+  height: 90px;
   border-radius: 999px;
   border: 5px dashed #6B7A90;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 64px;
+  font-size: 48px;
   font-weight: 800;
   color: #6B7A90;
 }
 
 .who-new-text {
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 800;
   color: #4A5568;
 }
@@ -466,15 +469,15 @@ button:active {
 
 .animal-grid {
   display: grid;
-  grid-template-columns: 136px 136px;
-  gap: 20px 24px;
+  grid-template-columns: repeat(3, 96px);
+  gap: 14px 16px;
 }
 
 .animal-btn {
-  width: 136px;
-  height: 136px;
+  width: 96px;
+  height: 96px;
   border-radius: 999px;
-  border: 5px solid var(--ink);
+  border: 4px solid var(--ink);
   overflow: hidden;
   padding: 0;
   position: relative;
@@ -487,8 +490,8 @@ button:active {
 }
 
 .animal-btn.sel {
-  outline: 8px solid var(--star);
-  outline-offset: 4px;
+  outline: 6px solid var(--star);
+  outline-offset: 3px;
 }
 
 .animal-btn.used {
@@ -1557,6 +1560,12 @@ button:active {
   width: 80px;
   color: var(--ink);
   flex-shrink: 0;
+}
+
+.settings-names {
+  max-height: 495px;
+  overflow-y: auto;
+  padding-right: 8px;
 }
 
 .settings-names-empty {

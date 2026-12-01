@@ -3,7 +3,7 @@
 小学校低学年向けの音楽学習Webアプリです。島をめぐるゲームで、楽譜の読み方とリズム・拍子を、見て・聞いて・たたいて覚えます。
 
 - あそぶ：https://yoshifumi-jp.github.io/onpu-island/
-- 版：v0.6.1
+- 版：v0.6.2
 - 動作環境：iPad（Safari／Chrome）、Androidタブレット（Chrome）、Windows（Chrome／Edge）の新しい版
 
 ## 方針

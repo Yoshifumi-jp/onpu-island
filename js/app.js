@@ -210,6 +210,24 @@ window.ONPU = window.ONPU || {};
     return ok;
   }
 
+  // ブラウザに「この保存を消さないで」と頼む（できない環境では何もしない）
+  function requestPersistentStorage() {
+    try {
+      if (navigator.storage && typeof navigator.storage.persisted === "function" && typeof navigator.storage.persist === "function") {
+        navigator.storage.persisted().then(function (already) {
+          if (!already) {
+            return navigator.storage.persist();
+          }
+          return true;
+        }).catch(function () {
+          // 失敗しても遊びは止めない
+        });
+      }
+    } catch (e) {
+      // 失敗しても遊びは止めない
+    }
+  }
+
   // いま選んでいる子の記録を返す（いないときは null）
   function getCurrentPlayer() {
     if (!recordsData || !Array.isArray(recordsData.players) || !currentPlayerId) {
@@ -354,7 +372,9 @@ window.ONPU = window.ONPU || {};
       listEl.innerHTML = "";
       var players = (recordsData && Array.isArray(recordsData.players)) ? recordsData.players : [];
       var maxPlayers = ONPU.records.MAX_PLAYERS;
-      for (var i = 0; i < maxPlayers; i++) {
+      // 子のわくを並べ、まだ作れるときだけ最後に「あたらしく つくる」を1つ
+      var slotCount = players.length < maxPlayers ? players.length + 1 : players.length;
+      for (var i = 0; i < slotCount; i++) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.id = "btn-who-" + i;
@@ -3419,6 +3439,9 @@ window.ONPU = window.ONPU || {};
     if (ONPU.records) {
       recordsSavable = ONPU.records.canSave(storage);
       recordsData = ONPU.records.load(storage).data;
+      if (recordsData.players.length > 0) {
+        requestPersistentStorage();
+      }
     }
     if (ONPU.settings) {
       settingsData = ONPU.settings.load(storage).data;
@@ -3531,6 +3554,9 @@ window.ONPU = window.ONPU || {};
       if (res.ok) {
         recordsData = res.data;
         saveRecords();
+        if (!editingId) {
+          requestPersistentStorage();
+        }
         if (editingId) {
           makeEditPlayerId = null;
           openSettings("names");

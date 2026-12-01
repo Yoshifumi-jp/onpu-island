@@ -6,7 +6,7 @@ window.ONPU = window.ONPU || {};
   "use strict";
 
   // 遊ぶ子の人数の上限（人数上限はこの1か所だけで決める）
-  var MAX_PLAYERS = 3;
+  var MAX_PLAYERS = 10;
 
   // ニックネームの文字数の上限
   var NAME_MAX = 6;
@@ -21,7 +21,7 @@ window.ONPU = window.ONPU || {};
   var MAX_STARS = 3;
 
   // どうぶつの絵の並び
-  var ANIMALS = ["usagi", "neko", "inu", "kuma", "pengin", "kaeru"];
+  var ANIMALS = ["usagi", "neko", "inu", "kuma", "pengin", "kaeru", "buta", "hiyoko", "panda", "zou", "raion", "hitsuji"];
 
   // すべてのレベルのキー（15個）
   var LEVEL_KEYS = [
